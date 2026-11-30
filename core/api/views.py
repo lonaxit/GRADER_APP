@@ -1752,3 +1752,22 @@ class FetchNewEnrollment(generics.ListAPIView):
             raise ValidationError("No records matching your criteria.")
 
         return queryset
+
+
+# Search a user by surname or first name and return student profile details
+class SearchUserByName(APIView):
+    def get(self, request):
+        name = request.query_params.get('name', '').strip()
+
+        if not name:
+            raise ValidationError("The 'name' parameter is required.")
+
+        queryset = User.objects.filter(
+            Q(sur_name__icontains=name) | Q(first_name__icontains=name)
+        ).select_related('studentprofile').order_by('sur_name', 'first_name')
+
+        if not queryset.exists():
+            raise ValidationError("No records matching your criteria.")
+
+        serializer = UserWithProfileSerializer(queryset, many=True)
+        return Response(serializer.data)

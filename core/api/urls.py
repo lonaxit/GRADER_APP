@@ -133,6 +133,9 @@ urlpatterns =[
     path("ca-roll-call/",AssessmentSheetRollCallAPIView.as_view(), name="ca-roll-call"),
     path("get-adm-number/",FirstAdmNumberView.as_view(), name="get-adm-number"),
      
+    # search a user by surname or first name, including student profile
+    path("search-user/", SearchUserByName.as_view(), name="search-user"),
+
     # search and enroll student
     path("search-enroll/",SearchEnroll.as_view(), name="search-enroll"),
     path("enroll-by-search/",EnrollBySearch.as_view(),name="enrol-by-search"),
