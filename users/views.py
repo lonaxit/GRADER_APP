@@ -282,6 +282,12 @@ class UpdatePasswordUsername(APIView):
             raise ValidationErr('Username does not exist')
 
 
+# Get user details along with StudentProfile admission number fields
+class UserDetailWithProfile(generics.RetrieveAPIView):
+    queryset = User.objects.all()
+    serializer_class = UserWithProfileSerializer
+
+
 # New: retrieve students that are marked is_student=True but have no StudentProfile
 class UnlinkedStudents(APIView):
     """

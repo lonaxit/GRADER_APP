@@ -97,6 +97,31 @@ class UserTeacherSerializer(serializers.ModelSerializer):
 
 
 # 
+class UserWithProfileSerializer(serializers.ModelSerializer):
+    admission_number = serializers.SerializerMethodField()
+    admission_numberstring = serializers.SerializerMethodField()
+
+    class Meta:
+        model = User
+        fields = (
+            'id', 'username', 'sur_name', 'first_name', 'other_name',
+            'gender', 'date_joined', 'is_active', 'is_staff', 'is_student',
+            'admission_number', 'admission_numberstring',
+        )
+
+    def get_admission_number(self, obj):
+        try:
+            return obj.studentprofile.admission_number
+        except StudentProfile.DoesNotExist:
+            return None
+
+    def get_admission_numberstring(self, obj):
+        try:
+            return obj.studentprofile.admission_numberstring
+        except StudentProfile.DoesNotExist:
+            return None
+
+
 class UpdateUserPasswordSerializer(serializers.ModelSerializer):
     
     class Meta:
